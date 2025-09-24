@@ -35,8 +35,8 @@ const INITIAL_USERS = [
   },
   {
     id: 3,
-    name: "farhan",
-    email: "farhan@gmail.com",
+    name: "shamsuddin",
+    email: "shamsuddin@gmail.com",
     role: "CUSTOMER",
     status: "Active",
   },

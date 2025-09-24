@@ -128,7 +128,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\car-rental12\\generated\\prisma-client",
+      "value": "C:\\Users\\MOHD SHAMSUDDIN\\OneDrive\\Desktop\\car-rental2\\car-rental12\\generated\\prisma-client",
       "fromEnvVar": null
     },
     "config": {
@@ -142,12 +142,11 @@ const config = {
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\car-rental12\\prisma\\schema.prisma",
+    "sourceFilePath": "C:\\Users\\MOHD SHAMSUDDIN\\OneDrive\\Desktop\\car-rental2\\car-rental12\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": null,
-    "schemaEnvPath": "../../.env"
+    "rootEnvPath": null
   },
   "relativePath": "../../prisma",
   "clientVersion": "6.15.0",
@@ -156,6 +155,7 @@ const config = {
     "db"
   ],
   "activeProvider": "mongodb",
+  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {

@@ -1,68 +1,48 @@
+import { PrismaClient } from '@prisma/client';
 import { NextResponse } from 'next/server';
-import bcrypt from 'bcryptjs';
-// import { generateToken } from '../../../../../src/app/util/jwt-access';
 import { generateToken } from '@/app/util/jwt-access';
-// Import your database connection here
-// import { connectDB } from '../../../../util/database';
 
-const prisma = new prismaClient();
+const prisma = new PrismaClient();
 
 export async function POST(request) {
   try {
-    const { email, password } = await request.json();
-    const userFromDb = await prisma.user.findUnique({
-      where: { email },
-    });
-    
-    if (!email || !password) {
+    const { email } = await request.json();
+
+    if (!email) {
       return NextResponse.json(
-        { message: "Email and password are required", statusCode: 400 },
+        { message: "Email is required", statusCode: 400 },
         { status: 400 }
       );
     }
 
-    
-    // Connect to database and find user
-    // await connectDB();
-    // const user = await User.findOne({ email });
-    
-    // For demonstration - replace with actual database logic
-    // const user = await getUserFromDatabase(email);
-    
-    // if (!user) {
-    //   return NextResponse.json(
-    //     { message: "Invalid credentials", statusCode: 401 },
-    //     { status: 401 }
-    //   );
-    // }
-    
-    // Verify password
-    // const isPasswordValid = await bcrypt.compare(password, user.password);
-    
-    // if (!isPasswordValid) {
-    //   return NextResponse.json(
-    //     { message: "Invalid credentials", statusCode: 401 },
-    //     { status: 401 }
-    //   );
-    // }
-    
-    // Generate token with user data
+    // Find user in database
+    const userFromDb = await prisma.user.findUnique({
+      where: { email },
+    });
+
+    if (!userFromDb) {
+      return NextResponse.json(
+        { message: "User not found", statusCode: 404 },
+        { status: 404 }
+      );
+    }
+
+    // Generate token
     const tokenPayload = {
-      userId: "user.id", // Replace with actual user.id
-      email: email,
-      // Add other user data as needed
+      userId: userFromDb.id,
+      email: userFromDb.email,
+      role: userFromDb.role_id
     };
-    
+
     const token = await generateToken(tokenPayload);
-    
+
     return NextResponse.json({
       message: "Login Successful",
       data: token,
-      statusCode: 200
+      statusCode: 200,
     });
-    
   } catch (error) {
-    console.error('Auth error:', error);
+    console.error("Auth error:", error);
     return NextResponse.json(
       { message: "Internal server error", statusCode: 500 },
       { status: 500 }
